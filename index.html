@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium goal tracker cards with animated circular progress.">
+<title>Goal Tracker Card UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>GOAL TRACKER CARD<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+<div class="cards">
+<section class="example">
+<h2>BASIC GOAL TRACKER CARD</h2>
+<article class="goal-card basic-card">
+  <header class="card-heading">
+    <div class="goal-icon">◉</div>
+    <div class="heading-copy"><h3>My Goal</h3><p>Build a better future</p></div>
+    <button class="more-btn" type="button" aria-label="Basic goal options">⋮</button>
+  </header>
+  <div class="progress-area">
+    <div class="progress-ring basic-ring" role="img" aria-label="60 percent completed">
+      <svg viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-value" cx="60" cy="60" r="52"/></svg>
+      <div class="ring-label"><strong class="percent">60%</strong><span>Completed</span></div>
+    </div>
+    <div class="stats">
+      <div><small>Target</small><b>100 Tasks</b></div>
+      <div><small>Completed</small><b>60 Tasks</b></div>
+      <div><small>Remaining</small><b>40 Tasks</b></div>
+    </div>
+  </div>
+  <div class="deadline"><span class="deadline-icon">▦</span><div><small>Deadline</small><b>Dec 31, 2025</b></div></div>
+  <button class="view-btn basic-view" type="button" data-details="basic">View Details <span>→</span></button>
+</article>
+</section>
+
+<section class="example">
+<h2>PREMIUM GOAL TRACKER CARD</h2>
+<article class="goal-card premium-card">
+  <header class="premium-top">
+    <div class="goal-icon premium-icon">◉</div>
+    <div class="heading-copy"><h3>My Goal</h3><p>Build a better future</p></div>
+    <button class="premium-more" type="button" aria-label="Premium goal options">•••</button>
+  </header>
+  <div class="premium-content">
+    <div class="progress-area premium-progress-area">
+      <div class="progress-ring premium-ring" role="img" aria-label="60 percent completed">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="progressGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3477f2"/><stop offset="100%" stop-color="#c42cf0"/></linearGradient></defs><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-value premium-stroke" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-label"><strong class="percent">60%</strong><span>Completed</span></div>
+      </div>
+      <div class="stats premium-stats">
+        <div><i class="stat-icon target-icon">◉</i><span><small>Target</small><b>100 Tasks</b></span></div>
+        <div><i class="stat-icon completed-icon">✓</i><span><small>Completed</small><b id="completedTasks">60 Tasks</b></span></div>
+        <div><i class="stat-icon remaining-icon">◷</i><span><small>Remaining</small><b id="remainingTasks">40 Tasks</b></span></div>
+      </div>
+    </div>
+    <div class="premium-deadline"><span class="deadline-icon">▦</span><div><small>Deadline</small><b>Dec 31, 2025</b></div><span class="deadline-arrow">→</span></div>
+    <button class="view-btn premium-view" type="button" data-details="premium">View Details <span>→</span></button>
+  </div>
+</article>
+</section>
+</div>
+
+<section class="details-panel" id="detailsPanel" hidden aria-live="polite">
+  <div class="details-head"><div><small>GOAL DETAILS</small><h2>My Goal</h2></div><button id="closeDetails" type="button" aria-label="Close details">×</button></div>
+  <p>Build a better future</p>
+  <label for="progressSlider">Update completed tasks <strong id="sliderValue">60</strong> / 100</label>
+  <input id="progressSlider" type="range" min="0" max="100" value="60">
+  <div class="detail-foot"><span>Deadline: Dec 31, 2025</span><button id="saveProgress" type="button">Save progress</button></div>
+</section>
+
+<section class="code-panels">
+<article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="goal-card premium-card"&gt;
+  &lt;div class="premium-top"&gt;
+    &lt;div class="goal-icon"&gt;&lt;/div&gt;
+    &lt;div class="goal-heading"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-content"&gt;
+    &lt;div class="goal-progress-area"&gt;
+      &lt;div class="progress-ring premium-progress"&gt;
+        &lt;svg class="progress-svg"&gt;
+          &lt;circle class="progress-stroke"&gt;&lt;/circle&gt;
+        &lt;/svg&gt;
+        &lt;div class="progress-content"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="goal-stats"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="view-btn premium-view"&gt;
+      View Details
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+<article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.premium-top {
+  background: linear-gradient(115deg,
+    #a34dff 0%, #637af8 48%, #4cc7ef 100%);
+}
+.premium-content {
+  background-color: #FFF;
+  border-radius: 30px 30px 0 0;
+}
+.progress-stroke {
+  stroke: url(#progressGradient);
+  transition: stroke-dashoffset .8s linear;
+}
+.premium-view {
+  background: linear-gradient(100deg,
+    #3477f2, #9b4dff, #e34cff);
+  animation: contentIn .6s ease .95s forwards;
+}</code></pre></article>
+<article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header><pre><code>const stroke = document.querySelector(
+  ".premium-progress .progress-stroke"
+);
+const percent = document.querySelector(
+  ".premium-progress .strong"
+);
+stroke.animate(
+  [{ strokeDashoffset: 590 }, { strokeDashoffset: 236 }],
+  { duration: 1200, fill: "forwards" }
+);</code></pre></article>
+</section>
+<footer>FOLLOW FOR MORE INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
